@@ -1,0 +1,112 @@
+[
+  {
+    "test": "Normal search",
+    "http": 200,
+    "action": "ALLOW",
+    "payload_risk": 0.0,
+    "behavior_risk": 0.258,
+    "fused_risk": 0.103,
+    "rule": "WEIGHTED_FUSION",
+    "pass": true
+  },
+  {
+    "test": "Normal login",
+    "http": 200,
+    "action": "ALLOW",
+    "payload_risk": 0.0,
+    "behavior_risk": 0.258,
+    "fused_risk": 0.103,
+    "rule": "WEIGHTED_FUSION",
+    "pass": true
+  },
+  {
+    "test": "SQL injection",
+    "http": 403,
+    "action": "BLOCK",
+    "payload_risk": 1.0,
+    "behavior_risk": 0.258,
+    "fused_risk": 0.703,
+    "rule": "INDIVIDUAL_MODEL_OVERRIDE",
+    "pass": true
+  },
+  {
+    "test": "XSS",
+    "http": 403,
+    "action": "BLOCK",
+    "payload_risk": 1.0,
+    "behavior_risk": 0.258,
+    "fused_risk": 0.703,
+    "rule": "INDIVIDUAL_MODEL_OVERRIDE",
+    "pass": true
+  },
+  {
+    "test": "Traversal",
+    "http": 403,
+    "action": "BLOCK",
+    "payload_risk": 1.0,
+    "behavior_risk": 0.258,
+    "fused_risk": 0.703,
+    "rule": "INDIVIDUAL_MODEL_OVERRIDE",
+    "pass": true
+  },
+  {
+    "test": "Command injection",
+    "http": 403,
+    "action": "BLOCK",
+    "payload_risk": 0.0,
+    "behavior_risk": 0.258,
+    "fused_risk": 0.103,
+    "rule": "COMMAND_INJECTION_RULE",
+    "pass": true
+  },
+  {
+    "test": "Double-encoded command",
+    "http": 403,
+    "action": "BLOCK",
+    "payload_risk": 0.0,
+    "behavior_risk": 0.258,
+    "fused_risk": 0.103,
+    "rule": "COMMAND_INJECTION_RULE",
+    "pass": true
+  },
+  {
+    "test": "Impossible travel",
+    "http": 401,
+    "action": "STEP_UP_MFA",
+    "payload_risk": 0.0,
+    "behavior_risk": 0.694,
+    "fused_risk": 0.278,
+    "rule": "BEHAVIOR_SECURITY_FLOOR",
+    "pass": true
+  },
+  {
+    "test": "Combined attack",
+    "http": 403,
+    "action": "BLOCK",
+    "payload_risk": 1.0,
+    "behavior_risk": 0.694,
+    "fused_risk": 0.878,
+    "rule": "INDIVIDUAL_MODEL_OVERRIDE",
+    "pass": true
+  },
+  {
+    "test": "Invalid simulation input",
+    "http": 400,
+    "action": null,
+    "payload_risk": null,
+    "behavior_risk": null,
+    "fused_risk": null,
+    "rule": null,
+    "pass": true
+  },
+  {
+    "test": "Five failed logins floor",
+    "http": 429,
+    "pass": true
+  },
+  {
+    "test": "Shared-IP clean user isolation",
+    "http": 200,
+    "pass": true
+  }
+]

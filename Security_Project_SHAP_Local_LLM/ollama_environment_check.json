@@ -1,0 +1,6 @@
+{
+  "model": "qwen2.5:1.5b",
+  "source": "none",
+  "status": "unavailable",
+  "text": "Local LLM unavailable. Start Ollama and pull the configured model. SHAP and security enforcement still work."
+}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Adaptive Security Framework — Live Demo</title>
+<style>
+  :root {
+    --navy: #1B2A4A; --accent: #2E5AAC; --bg: #F4F6FA;
+    --allow: #1E7F4B; --rate: #B0761C; --mfa: #C1440E; --block: #A31515;
+  }
+  body { font-family: Calibri, Arial, sans-serif; margin: 0; background: var(--bg); color: #1a1a1a; }
+  header { background: var(--navy); color: white; padding: 18px 28px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; font-size: 13px; color: #cdd6e8; }
+  .container { max-width: 1100px; margin: 24px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .panel { background: white; border: 1px solid #dde3ee; border-radius: 8px; padding: 18px 20px; }
+  .panel h2 { font-size: 15px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0; }
+  label { display: block; font-size: 13px; font-weight: bold; margin: 10px 0 4px; }
+  input[type=text] { width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; box-sizing: border-box; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  button { cursor: pointer; border: none; border-radius: 5px; padding: 8px 12px; font-size: 12.5px; font-weight: bold; }
+  .btn-primary { background: var(--accent); color: white; width: 100%; margin-top: 12px; padding: 10px; font-size: 14px; }
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .preset-btn { background: #eef1f7; color: var(--navy); border: 1px solid #dde3ee; text-align: left; }
+  .preset-btn:hover { background: #dde6f5; }
+  .preset-btn.attack { border-left: 4px solid var(--block); }
+  .preset-btn.normal { border-left: 4px solid var(--allow); }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e5e9f0; vertical-align: top; }
+  th { color: #667; font-size: 11px; text-transform: uppercase; width: 140px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; color: white; font-weight: bold; font-size: 12px; }
+  .badge.ALLOW { background: var(--allow); }
+  .badge.RATE_LIMIT { background: var(--rate); }
+  .badge.STEP_UP_MFA { background: var(--mfa); }
+  .badge.BLOCK { background: var(--block); }
+  ul.reasons { margin: 4px 0 0; padding-left: 18px; }
+  ul.reasons li { margin-bottom: 3px; }
+  .full-width { grid-column: 1 / -1; }
+  .placeholder { color: #99a; font-style: italic; font-size: 13px; }
+  .arch { font-size: 12.5px; color: #445; line-height: 1.6; }
+  .arch b { color: var(--navy); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AI-Based Adaptive Security Framework</h1>
+  <p>Live demo — enter a request, or click an attack simulation below, and see the fused decision</p>
+</header>
+
+<div class="container">
+
+  <!-- LEFT: input panel -->
+  <div class="panel">
+    <h2>1. Choose or Simulate a Request</h2>
+    <button class="preset-btn" onclick="fetch('/api/reset', {method:'POST'}).then(() => showReport('<p>Session history reset. Run a new request.</p>'))">Reset Session History</button>
+
+    <label>Endpoint</label>
+    <div class="row">
+      <div><label style="font-weight:normal"><input type="radio" name="endpoint" value="search" checked> Search (GET)</label></div>
+      <div><label style="font-weight:normal"><input type="radio" name="endpoint" value="login"> Login (POST)</label></div>
+    </div>
+
+    <div id="search-fields">
+      <label>Search query</label>
+      <input type="text" id="query" value="laptop">
+    </div>
+    <div id="login-fields" style="display:none">
+      <div class="row">
+        <div><label>Username</label><input type="text" id="username" value="john"></div>
+        <div><label>Password</label><input type="password" id="password" value="correct_password"></div>
+      </div>
+    </div>
+
+    <label>Simulate suspicious session (optional)</label>
+    <div class="row">
+      <div><label style="font-weight:normal"><input type="checkbox" id="sim_device"> New device</label></div>
+      <div><label style="font-weight:normal"><input type="checkbox" id="sim_ua"> Browser changed</label></div>
+    </div>
+    <button class="btn-primary" onclick="runCustom()">Run This Request</button>
+
+    <h2 style="margin-top:22px">2. Or Click an Attack to Simulate</h2>
+    <div class="presets">
+      <button class="preset-btn normal" onclick="runPreset('normal_search')">✅ Normal Search</button>
+      <button class="preset-btn normal" onclick="runPreset('normal_login')">✅ Normal Login</button>
+      <button class="preset-btn attack" onclick="runPreset('sqli')">💉 SQL Injection</button>
+      <button class="preset-btn attack" onclick="runPreset('xss')">🧬 XSS Attack</button>
+      <button class="preset-btn attack" onclick="runPreset('path_traversal')">📁 Path Traversal</button>
+      <button class="preset-btn attack" onclick="runPreset('cmd_injection')">⌨️ Command Injection</button>
+      <button class="preset-btn attack" onclick="runPreset('encoded')">🔐 Encoded Payload</button>
+      <button class="preset-btn attack" onclick="runPreset('account_takeover')">🌍 Impossible Travel</button>
+      <button class="preset-btn attack" onclick="runPreset('combined')">☠️ Combined Attack</button>
+      <button class="preset-btn attack" onclick="runPreset('brute_force')">🔁 Brute Force (5x)</button>
+    </div>
+
+    <h2 style="margin-top:22px">Architecture &amp; Models Used</h2>
+    <div class="arch">
+      <b>Layer 1 — Payload Analysis:</b> Decision Tree classifier, 9 features (keyword counts, entropy, path traversal, command injection, param count), trained on real CSIC2010 data.<br><br>
+      <b>Layer 2 — Behavior Analysis:</b> Isolation Forest, 8 features (device, activity rate, failed logins, user-agent change, and session timing), trained on a synthesized session dataset. Geo-distance and travel speed are simulated for the impossible-travel preset.<br><br>
+      <b>Fusion Engine:</b> weighted score combination + override rules + minimum-response floors → graduated response (ALLOW / RATE_LIMIT / STEP_UP_MFA / BLOCK).
+    </div>
+  </div>
+
+  <!-- RIGHT: report output -->
+  <div class="panel full-width" id="report-panel">
+    <h2>Result Report</h2>
+    <div id="report-empty" class="placeholder">Run a request or click an attack simulation to see the report here.</div>
+    <div id="report-content" style="display:none"></div>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('input[name=endpoint]').forEach(r => r.addEventListener('change', () => {
+  const isLogin = document.querySelector('input[name=endpoint]:checked').value === 'login';
+  document.getElementById('search-fields').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('login-fields').style.display = isLogin ? 'block' : 'none';
+}));
+
+function escapeHtml(value) {
+  const el = document.createElement("span");
+  el.textContent = String(value);
+  return el.innerHTML;
+}
+
+function badge(tier) {
+  return `<span class="badge ${tier}">${tier}</span>`;
+}
+
+function renderReport(title, result) {
+  const reasons = result.explanation.split('Reason(s): ')[1]?.replace(/\.$/, '').split('; ') || [];
+  let html = `<h3 style="margin-bottom:4px">${title}</h3>`;
+  html += `<table>
+    <tr><th>Request</th><td><code>${escapeHtml(result.request)}</code></td></tr>
+    <tr><th>Payload Risk</th><td>${result.payload_risk}</td></tr>
+    <tr><th>Behavior Risk</th><td>${result.behavior_risk}</td></tr>
+    <tr><th>Fused Risk</th><td><b>${result.fused_risk}</b></td></tr>
+    <tr><th>Response</th><td>${badge(result.response)}</td></tr>
+    <tr><th>Triggered Rule</th><td>${escapeHtml(result.triggered_rule || "WEIGHTED_FUSION")}</td></tr>
+    <tr><th>Reasons</th><td><ul class="reasons">${reasons.map(r => `<li>${escapeHtml(r)}</li>`).join('') || '<li>No specific signals</li>'}</ul></td></tr>
+  </table>`;
+  const shap = result.shap || {};
+  html += '<h3>Local SHAP Feature Attributions</h3>';
+  for (const key of ['payload', 'behavior']) {
+    const item = shap[key] || {};
+    html += `<h4>${key === 'payload' ? 'Decision Tree — Payload' : 'Isolation Forest — Behavior'}</h4>`;
+    if (item.status === 'ok') {
+      html += `<p>${escapeHtml(item.units)}</p><table><tr><th>Feature</th><th>Value</th><th>SHAP contribution</th></tr>`;
+      for (const row of item.top_features) html += `<tr><td>${escapeHtml(row.feature)}</td><td>${Number(row.value).toFixed(3)}</td><td>${Number(row.contribution).toFixed(4)}</td></tr>`;
+      html += `</table><p>Baseline: ${Number(item.base_value).toFixed(4)} | Explained output: ${Number(item.explained_output).toFixed(4)}</p>`;
+    } else html += '<p>SHAP unavailable. Check installed dependencies.</p>';
+  }
+  html += '<p>Payload: positive contribution raises malicious probability. Behavior: negative contribution shortens isolation path length (more anomalous). These attributions do not explain policy rules.</p>';
+  html += '<button class="btn-primary" onclick="explainWithLLM(this)">Explain This Decision with Local LLM</button><p id="llm-output" style="white-space:pre-wrap" aria-live="polite">Ollama runs locally. Generated text does not change the verdict.</p>';
+  return html;
+}
+
+let reportVersion = 0;
+async function explainWithLLM(button) {
+  const version = reportVersion;
+  const output = document.getElementById('llm-output');
+  button.disabled = true;
+  output.textContent = 'Generating locally… first run may take a minute.';
+  try {
+    const response = await fetch('/api/explain', {method:'POST'});
+    const data = await response.json();
+    if (version === reportVersion) output.textContent = `${data.status === 'ok' ? 'Local LLM (' + data.model + ')' : 'LLM unavailable'}: ${data.text}`;
+  } catch (err) {
+    if (version === reportVersion) output.textContent = 'LLM request failed. Security verdict and SHAP remain available.';
+  } finally { button.disabled = false; }
+}
+
+function showReport(htmlContent) {
+  reportVersion++;
+  document.getElementById('report-empty').style.display = 'none';
+  const c = document.getElementById('report-content');
+  c.style.display = 'block';
+  c.innerHTML = htmlContent;
+}
+
+async function callSearch(query, sim) {
+  const params = new URLSearchParams({ q: query, ...sim });
+  const res = await fetch(`/search?${params.toString()}`);
+  const data = await res.json();
+  return data.security_result;
+}
+
+async function callLogin(username, password, sim) {
+  const params = new URLSearchParams(sim);
+  const res = await fetch(`/login?${params.toString()}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ username, password })
+  });
+  const data = await res.json();
+  return data.security_result;
+}
+
+async function runCustom() {
+  const isLogin = document.querySelector('input[name=endpoint]:checked').value === 'login';
+  const sim = simFromForm();
+  let result;
+  if (isLogin) {
+    result = await callLogin(document.getElementById('username').value, document.getElementById('password').value, sim);
+  } else {
+    result = await callSearch(document.getElementById('query').value, sim);
+  }
+  showReport(renderReport('Custom Request', result));
+}
+
+function simFromForm() {
+  return {
+    simulate_new_device: document.getElementById('sim_device').checked ? 1 : 0,
+    simulate_ua_change: document.getElementById('sim_ua').checked ? 1 : 0,
+    simulate_geo_km: 0,
+    simulate_travel_speed: 0,
+  };
+}
+
+async function runPreset(name) {
+  // Presets are independent experiments; brute force retains history within its loop.
+  await fetch("/api/reset", {method: "POST"});
+  const noSim = { simulate_new_device: 0, simulate_ua_change: 0, simulate_geo_km: 0, simulate_travel_speed: 0 };
+  const suspiciousSim = { simulate_new_device: 1, simulate_ua_change: 1, simulate_geo_km: 8000, simulate_travel_speed: 96000 };
+
+  if (name === 'normal_search') {
+    showReport(renderReport('Normal Search', await callSearch('laptop', noSim)));
+
+  } else if (name === 'normal_login') {
+    showReport(renderReport('Normal Login', await callLogin('john', 'correct_password', noSim)));
+
+  } else if (name === 'sqli') {
+    showReport(renderReport("SQL Injection — q=' OR 1=1 --", await callSearch("' OR 1=1 --", noSim)));
+
+  } else if (name === 'xss') {
+    showReport(renderReport('XSS Attack', await callSearch("<scr" + "ipt>alert(1)</scr" + "ipt>", noSim)));
+
+  } else if (name === 'path_traversal') {
+    showReport(renderReport('Path Traversal', await callSearch("../../../../etc/passwd", noSim)));
+
+  } else if (name === 'cmd_injection') {
+    showReport(renderReport('Command Injection', await callSearch("127.0.0.1;cat /etc/passwd", noSim)));
+
+  } else if (name === 'encoded') {
+    showReport(renderReport('Encoded / Obfuscated Payload', await callSearch("JGVjaG8gJChjYXQgL2V0Yy9wYXNzd2Q=", noSim)));
+
+  } else if (name === 'account_takeover') {
+    showReport(renderReport('Impossible Travel / Account Takeover', await callLogin('admin', 'admin123', suspiciousSim)));
+
+  } else if (name === 'combined') {
+    showReport(renderReport('Combined Attack (Payload + Behavior)', await callSearch("<scr" + "ipt>alert(1)</scr" + "ipt>", suspiciousSim)));
+
+  } else if (name === 'brute_force') {
+    let html = '<h3 style="margin-bottom:4px">Brute Force — 5 Rapid Failed Logins</h3><table><tr><th>Attempt</th><th>Fused Risk</th><th>Response</th></tr>';
+    for (let i = 1; i <= 5; i++) {
+      const result = await callLogin('admin', 'wrongpass' + i, noSim);
+      html += `<tr><td>${i}</td><td>${result.fused_risk}</td><td>${badge(result.response)}</td></tr>`;
+    }
+    html += '</table>';
+    showReport(html);
+  }
+}
+</script>
+
+</body>
+</html>

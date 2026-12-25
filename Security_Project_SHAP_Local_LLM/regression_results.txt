@@ -1,0 +1,12 @@
+test_bad_simulation (__main__.RegressionTests.test_bad_simulation) ... ok
+test_encoded_features (__main__.RegressionTests.test_encoded_features) ... ok
+test_failed_login_not_shared (__main__.RegressionTests.test_failed_login_not_shared) ... ok
+test_impossible_travel_floor (__main__.RegressionTests.test_impossible_travel_floor) ... ok
+test_report_escapes_payload (__main__.RegressionTests.test_report_escapes_payload) ... ok
+test_reset_is_scoped (__main__.RegressionTests.test_reset_is_scoped) ... ok
+test_shared_ip_isolation (__main__.RegressionTests.test_shared_ip_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.844s
+
+OK

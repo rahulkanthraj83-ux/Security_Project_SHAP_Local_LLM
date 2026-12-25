@@ -1,0 +1,160 @@
+{
+  "behavior_risk": 0.285,
+  "explanation": "Fused risk score: 0.714 -> Action: BLOCK. Reason(s): the request contains 2 XSS-style patterns; the request has high entropy; this is contextual evidence, not proof of an attack.",
+  "fused_risk": 0.714,
+  "payload_risk": 1.0,
+  "request": "GET /search?q=<script>alert(1)</script>",
+  "response": "BLOCK",
+  "session_features": [
+    7,
+    0.0,
+    0,
+    1,
+    0,
+    0.0,
+    1440.0,
+    0
+  ],
+  "shap": {
+    "behavior": {
+      "all_features": [
+        {
+          "contribution": -0.5231598387649604,
+          "feature": "hour_of_day",
+          "value": 7.0
+        },
+        {
+          "contribution": -0.054835811820447854,
+          "feature": "geo_distance_km",
+          "value": 0.0
+        },
+        {
+          "contribution": 0.21416064331342127,
+          "feature": "new_device",
+          "value": 0.0
+        },
+        {
+          "contribution": -0.3670674875605718,
+          "feature": "requests_per_min",
+          "value": 1.0
+        },
+        {
+          "contribution": 0.2622705655663629,
+          "feature": "failed_logins_last_15min",
+          "value": 0.0
+        },
+        {
+          "contribution": 0.1217113089851921,
+          "feature": "travel_speed_kmh",
+          "value": 0.0
+        },
+        {
+          "contribution": 0.3259233588329716,
+          "feature": "time_since_last_login_min",
+          "value": 1440.0
+        },
+        {
+          "contribution": 0.17218373609477877,
+          "feature": "user_agent_changed",
+          "value": 0.0
+        }
+      ],
+      "base_value": 12.42452839242809,
+      "explained_output": 12.575714867074836,
+      "method": "SHAP TreeExplainer",
+      "reconstructed_output": 12.575714867074836,
+      "status": "ok",
+      "top_features": [
+        {
+          "contribution": -0.5231598387649604,
+          "feature": "hour_of_day",
+          "value": 7.0
+        },
+        {
+          "contribution": -0.3670674875605718,
+          "feature": "requests_per_min",
+          "value": 1.0
+        },
+        {
+          "contribution": 0.3259233588329716,
+          "feature": "time_since_last_login_min",
+          "value": 1440.0
+        }
+      ],
+      "units": "expected isolation path length (shorter means more anomalous)"
+    },
+    "payload": {
+      "all_features": [
+        {
+          "contribution": 0.14441656780856763,
+          "feature": "length",
+          "value": 39.0
+        },
+        {
+          "contribution": 0.19339876203749656,
+          "feature": "special_char_ratio",
+          "value": 0.1282051282051282
+        },
+        {
+          "contribution": 0.0,
+          "feature": "sql_keyword_count",
+          "value": 0.0
+        },
+        {
+          "contribution": 0.0,
+          "feature": "xss_keyword_count",
+          "value": 2.0
+        },
+        {
+          "contribution": 0.2920463712427443,
+          "feature": "digit_count",
+          "value": 1.0
+        },
+        {
+          "contribution": -0.1912017437156025,
+          "feature": "entropy",
+          "value": 4.356
+        },
+        {
+          "contribution": -0.0053376079785617675,
+          "feature": "path_traversal_count",
+          "value": 0.0
+        },
+        {
+          "contribution": 0.0,
+          "feature": "command_injection_count",
+          "value": 0.0
+        },
+        {
+          "contribution": 0.06771284729272664,
+          "feature": "param_count",
+          "value": 1.0
+        }
+      ],
+      "base_value": 0.4989648033126294,
+      "explained_output": 1.0,
+      "method": "SHAP TreeExplainer",
+      "reconstructed_output": 1.0000000000000004,
+      "status": "ok",
+      "top_features": [
+        {
+          "contribution": 0.2920463712427443,
+          "feature": "digit_count",
+          "value": 1.0
+        },
+        {
+          "contribution": 0.19339876203749656,
+          "feature": "special_char_ratio",
+          "value": 0.1282051282051282
+        },
+        {
+          "contribution": -0.1912017437156025,
+          "feature": "entropy",
+          "value": 4.356
+        }
+      ],
+      "units": "malicious-class probability"
+    }
+  },
+  "triggered_rule": "INDIVIDUAL_MODEL_OVERRIDE"
+}

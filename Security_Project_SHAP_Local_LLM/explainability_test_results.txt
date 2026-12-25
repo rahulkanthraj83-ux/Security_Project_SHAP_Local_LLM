@@ -1,0 +1,10 @@
+test_behavior_is_path_length_not_probability (__main__.ExplainabilityTests.test_behavior_is_path_length_not_probability) ... ok
+test_llm_unavailable_is_not_faked (__main__.ExplainabilityTests.test_llm_unavailable_is_not_faked) ... ok
+test_model_scores_unchanged (__main__.ExplainabilityTests.test_model_scores_unchanged) ... ok
+test_payload_shap_additivity (__main__.ExplainabilityTests.test_payload_shap_additivity) ... ok
+test_real_ollama_protocol_with_stubbed_transport (__main__.ExplainabilityTests.test_real_ollama_protocol_with_stubbed_transport) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.850s
+
+OK

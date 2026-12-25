@@ -1,0 +1,23 @@
+LM STUDIO UPDATE — existing Security_Project_SHAP_Local_LLM project
+
+1. Install LM Studio from https://lmstudio.ai/ . Download a small instruction/chat GGUF model compatible with your computer (e.g. Qwen2.5 1.5B Instruct, Q4 quantization). Model weights are not included here.
+2. Load that model. Open Developer / Local Server and start the OpenAI-compatible server on port 1234. Leave it running. Keep access local. This adapter assumes local server authentication is disabled; do not expose that configuration publicly.
+3. Stop the running Flask project using Ctrl+C.
+4. Back up your project's explainability.py, then copy this update's explainability.py into that SAME project folder. Also copy check_lm_studio.py there. Do not run these files from a separate folder: they import your project's existing model modules.
+5. In Command Prompt:
+   cd C:\Users\user\Desktop\Security_Project_SHAP_Local_LLM
+   .venv312\Scripts\activate
+   python check_lm_studio.py
+6. Success is status=ok, source=local_lm_studio, and actual generated text. Then run:
+   python app.py
+7. Open http://127.0.0.1:5000/ . Run a request and click the local LLM explanation button.
+
+If multiple models are listed by LM Studio, select the exact model API identifier in the SAME Command Prompt before running the check or app:
+   set LM_STUDIO_MODEL=your-exact-model-identifier
+The identifier comes from LM Studio, not a made-up filename. With exactly one listed model the adapter selects it automatically.
+
+The old check_ollama.py is no longer the appropriate diagnostic. Use check_lm_studio.py. Some old UI setup hints may still mention Ollama; the new connection and error messages come from LM Studio. No requirements.txt changes are needed.
+
+Generation timeout is 300 seconds. SHAP and security verdicts do not depend on the LLM being available. The replacement preserves the existing SHAP implementation, model units and function names. It sends whitelisted numeric evidence only and never deliberately sends request strings or credential fields. The model only narrates; it cannot change the response policy.
+
+Verification: API adapter tested with stub responses for model discovery, response parsing, privacy filtering and missing-model handling. Actual LM Studio model inference has NOT been tested in this workspace; verify on your laptop with check_lm_studio.py. Existing Ollama-specific transport unit tests must not be used as LM Studio tests without updating their expectations.
